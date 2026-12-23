@@ -1,3 +1,7 @@
+# Quick note before the rest of the read me
+
+I have no clue how ts works I vibe coded the entire thing so that's why it's open source and explains all the preprocess. Have fun and enjoy and free open source alternative to Sony Vegas Pro!
+
 # VegaCut Studio
 
 **VegaCut Studio** is a free, open-source (**Apache-2.0**), offline-first multi-track non-linear video editor modeled on classic **Sony / MAGIX VEGAS Pro** workflows.
