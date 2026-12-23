@@ -1,0 +1,6 @@
+{
+  "name": "VegaCut Studio",
+  "description": "Free, open-source, offline-first non-linear video editor inspired by VEGAS Pro. Edit multi-track video and audio, color grade, apply FX and transitions, and export locally.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

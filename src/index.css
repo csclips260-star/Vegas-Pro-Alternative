@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-studio-bg: #141517;
+  --color-studio-panel: #1c1e21;
+  --color-studio-elevated: #23262b;
+  --color-studio-hover: #2b2f36;
+  --color-studio-border: #2e3238;
+  --color-studio-border-strong: #3c414a;
+  --color-studio-accent: #2b82d9;
+  --color-studio-accent-hover: #3b93ea;
+  --color-studio-text: #eaecef;
+  --color-studio-text-secondary: #a0a6b0;
+  --color-studio-text-muted: #6e7480;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #141517;
+    color: #eaecef;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    user-select: none;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  textarea,
+  select {
+    user-select: text;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Studio custom thin scrollbars */
+.studio-scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: #141517;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #33373f;
+  border: 2px solid #141517;
+  border-radius: 5px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #464c56;
+}
+
+.studio-scroll::-webkit-scrollbar-corner {
+  background: #141517;
+}
+
+/* Compact studio range slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #30343b;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #cfd5df;
+  border: 1px solid #141517;
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  background: #ffffff;
+  transform: scale(1.12);
+}
+
+input[type="range"].studio-slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #2b82d9;
+  outline-offset: 1px;
+}
+
+/* Vertical fader for Master Bus */
+input[type="range"].studio-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-fader::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #2e3238;
+}
+
+input[type="range"].studio-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e0e4ec 0%, #98a0ad 50%, #6d7480 100%);
+  border: 1px solid #0e0f11;
+  margin-top: -9px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}

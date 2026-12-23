@@ -1,0 +1,62 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npm install -D electron electron-builder
+
+      - name: Download & bundle FFmpeg and FFprobe (Windows x64)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "resources/bin" | Out-Null
+          $zip = Join-Path $env:RUNNER_TEMP "ffmpeg.zip"
+          $ext = Join-Path $env:RUNNER_TEMP "ffmpeg-ext"
+          Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile $zip -UseBasicParsing
+          Expand-Archive -Path $zip -DestinationPath $ext -Force
+          $ff = Get-ChildItem -Path $ext -Recurse -Filter "ffmpeg.exe" | Select-Object -First 1
+          $fp = Get-ChildItem -Path $ext -Recurse -Filter "ffprobe.exe" | Select-Object -First 1
+          Copy-Item -Force $ff.FullName "resources/bin/ffmpeg.exe"
+          Copy-Item -Force $fp.FullName "resources/bin/ffprobe.exe"
+
+      - name: Fetch official OpenFX & Steinberg VST3 SDK headers
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "native-host/third_party" | Out-Null
+          git clone --depth 1 https://github.com/AcademySoftwareFoundation/openfx.git native-host/third_party/openfx
+          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/steinbergmedia/vst3sdk.git native-host/third_party/vst3sdk
+
+      - name: Build native C++17 plugin host (vegacut-plugin-host.exe)
+        shell: pwsh
+        run: |
+          $ofxDir = (Resolve-Path "native-host/third_party/openfx/include").Path
+          $vstDir = (Resolve-Path "native-host/third_party/vst3sdk").Path
+          cmake -S native-host -B native-host/build -DVEGACUT_ENABLE_OFX_SDK=ON "-DOFX_SDK_DIR=$ofxDir" -DVEGACUT_ENABLE_VST3_SDK=ON "-DVST3_SDK_DIR=$vstDir"
+          cmake --build native-host/build --config Release
+          Copy-Item -Force "native-host/build/Release/vegacut-plugin-host.exe" "resources/bin/vegacut-plugin-host.exe"
+
+      - name: Build frontend and package Windows .exe
+        run: npm run electron:build
+
+      - name: Upload Windows Installer & Portable EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: VegaCut-Studio-Windows-x64
+          path: release/*.exe
+          if-no-files-found: error
