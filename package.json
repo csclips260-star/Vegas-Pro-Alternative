@@ -15,7 +15,7 @@
     "clean": "rm -rf dist server.js release native-host/build",
     "lint": "tsc --noEmit",
     "electron:dev": "electron .",
-    "electron:build": "npm run build && electron-builder --win",
+    "electron:build": "npm run build && electron-builder --win --publish never",
     "native-host:build": "cmake -S native-host -B native-host/build && cmake --build native-host/build --config Release"
   },
   "dependencies": {
